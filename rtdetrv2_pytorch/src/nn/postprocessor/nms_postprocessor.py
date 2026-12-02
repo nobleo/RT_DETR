@@ -44,8 +44,7 @@ class DetNMSPostProcessor(torch.nn.Module):
         logits, boxes = outputs['pred_logits'], outputs['pred_boxes']
         orig_target_sizes = torch.tensor(self.image_dimensions, dtype=torch.float32).to(boxes.device)
         orig_target_sizes = orig_target_sizes.repeat(boxes.size(0), 1)  # Repeat for batch size
-        query_indices = torch.arange(boxes.size(1), device=boxes.device, dtype=torch.int64)
-        query_indices = query_indices.unsqueeze(0).repeat(boxes.size(0), 1)
+        query_indices = torch.arange(boxes.size(1), device=boxes.device, dtype=torch.int64).expand(boxes.size(0), -1)
 
         pred_boxes = torchvision.ops.box_convert(boxes, in_fmt=self.box_fmt, out_fmt='xyxy')
         pred_boxes *= orig_target_sizes.repeat(1, 2).unsqueeze(1)
