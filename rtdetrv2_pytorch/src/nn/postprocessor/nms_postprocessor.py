@@ -35,6 +35,16 @@ class DetNMSPostProcessor(torch.nn.Module):
                 score_threshold: float = 0.1,
                 apply_score_filtering_and_nms: bool = True,
                 keep_topk: int = 300) -> List[Dict[str, Tensor]]:
+        """Convert the raw network output into bounding boxes, labels and scores.
+
+        Args:
+            outputs: Raw network output with the 'pred_logits' and 'pred_boxes'.
+            iou_threshold: Intersection over union threshold for the non-maximum suppression (NMS): overlapping
+                boxes of the same class with a higher IoU than this threshold are suppressed.
+            score_threshold: Minimum score of a detection to be kept.
+            apply_score_filtering_and_nms: If True, apply the score threshold and NMS.
+            keep_topk: Maximum number of detections that is kept per image (after NMS).
+        """
         # Use the provided values directly
         self.iou_threshold = iou_threshold
         self.score_threshold = score_threshold
